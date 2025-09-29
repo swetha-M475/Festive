@@ -1,0 +1,289 @@
+.authContainer {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(25px);
+  border-radius: 32px;
+  padding: 3rem 2.5rem;
+  max-width: 480px;
+  margin: 4rem auto;
+  box-shadow: 
+    0 25px 60px rgba(114, 40, 128, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.3);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.authContainer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #722880 0%, #D73E41 25%, #E86C18 50%, #F0A005 75%, #DEA001 100%);
+  border-radius: 32px 32px 0 0;
+}
+
+.authContainer h2 {
+  color: #2d1b37;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 2.5rem;
+  background: linear-gradient(135deg, #722880 0%, #D73E41 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+}
+
+.authContainer h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #722880 0%, #D73E41 100%);
+  border-radius: 2px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+  text-align: left;
+  position: relative;
+}
+
+.formGroup label {
+  color: #722880;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.formGroup input {
+  padding: 1.2rem 1.5rem;
+  border: 2px solid rgba(114, 40, 128, 0.1);
+  border-radius: 20px;
+  font-size: 1.1rem;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  color: #2d1b37;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.formGroup input:focus {
+  outline: none;
+  border-color: #722880;
+  background: rgba(255, 255, 255, 0.95);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 12px 30px rgba(114, 40, 128, 0.2),
+    0 0 0 4px rgba(114, 40, 128, 0.1);
+}
+
+.formGroup input::placeholder {
+  color: rgba(114, 40, 128, 0.5);
+  font-weight: 400;
+}
+
+.submitButton {
+  background: linear-gradient(135deg, #722880 0%, #D73E41 50%, #E86C18 100%);
+  color: white;
+  border: none;
+  padding: 1.3rem 2rem;
+  border-radius: 50px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 12px 30px rgba(114, 40, 128, 0.3),
+    0 4px 15px rgba(215, 62, 65, 0.2);
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.submitButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #D73E41 0%, #E86C18 50%, #F0A005 100%);
+  transition: left 0.3s ease;
+  z-index: 0;
+}
+
+.submitButton:hover::before {
+  left: 0;
+}
+
+.submitButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 
+    0 20px 40px rgba(114, 40, 128, 0.4),
+    0 8px 25px rgba(215, 62, 65, 0.3);
+}
+
+.submitButton span {
+  position: relative;
+  z-index: 1;
+}
+
+.error {
+  color: #D73E41;
+  background: rgba(215, 62, 65, 0.1);
+  padding: 1rem 1.5rem;
+  border-radius: 16px;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(215, 62, 65, 0.2);
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+}
+
+.switchLink {
+  color: #722880;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 0;
+  transition: all 0.3s ease;
+}
+
+.switchLink::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #722880 0%, #D73E41 100%);
+  transition: width 0.3s ease;
+}
+
+.switchLink:hover {
+  color: #D73E41;
+  transform: translateY(-1px);
+}
+
+.switchLink:hover::after {
+  width: 100%;
+}
+
+/* Additional styling for enhanced user experience */
+.formGroup {
+  position: relative;
+}
+
+.formGroup input:focus + .formLabel {
+  transform: translateY(-25px) scale(0.85);
+  color: #722880;
+}
+
+.formLabel {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.5rem;
+  color: rgba(114, 40, 128, 0.5);
+  transition: all 0.3s ease;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0 0.5rem;
+}
+
+/* Success state */
+.success {
+  color: #F0A005;
+  background: rgba(240, 160, 5, 0.1);
+  padding: 1rem 1.5rem;
+  border-radius: 16px;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(240, 160, 5, 0.2);
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+}
+
+/* Loading state */
+.submitButton:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.submitButton:disabled:hover {
+  transform: none;
+  box-shadow: 
+    0 12px 30px rgba(114, 40, 128, 0.3),
+    0 4px 15px rgba(215, 62, 65, 0.2);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .authContainer {
+    margin: 2rem auto;
+    padding: 2rem 1.5rem;
+    max-width: 90%;
+  }
+  
+  .authContainer h2 {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+  }
+  
+  .formGroup input {
+    padding: 1rem 1.2rem;
+    font-size: 1rem;
+  }
+  
+  .submitButton {
+    padding: 1.1rem 1.5rem;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .authContainer {
+    margin: 1rem;
+    padding: 1.5rem 1rem;
+  }
+  
+  .authContainer h2 {
+    font-size: 1.6rem;
+  }
+}
+
+/* Animation for form appearance */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.authContainer {
+  animation: slideInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.formGroup {
+  animation: slideInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  animation-delay: calc(var(--i, 0) * 0.1s);
+  animation-fill-mode: backwards;
+}

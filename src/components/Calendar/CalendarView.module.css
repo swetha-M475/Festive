@@ -1,0 +1,888 @@
+.calendarContainer {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(25px);
+    border-radius: 32px;
+    padding: 3rem;
+    box-shadow: 
+      0 25px 60px rgba(114, 40, 128, 0.15),
+      0 0 0 1px rgba(255, 255, 255, 0.3);
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .calendarContainer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #722880 0%, #D73E41 25%, #E86C18 50%, #F0A005 75%, #DEA001 100%);
+    border-radius: 32px 32px 0 0;
+  }
+  
+  .calendarContainer h2 {
+    color: #2d1b37;
+    font-size: 3rem;
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: center;
+    justify-content: center;
+    font-weight: 800;
+    position: relative;
+    background: linear-gradient(135deg, #722880 0%, #D73E41 50%, #E86C18 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .calendarContainer h2::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #722880 0%, #D73E41 50%, #E86C18 100%);
+    border-radius: 2px;
+  }
+  
+  .sectionIcon {
+    width: 56px;
+    height: 56px;
+    color: #722880;
+    background: rgba(114, 40, 128, 0.1);
+    padding: 12px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(114, 40, 128, 0.15);
+    transition: all 0.3s ease;
+  }
+  
+  .calendarContainer h2:hover .sectionIcon {
+    transform: scale(1.1) rotate(5deg);
+    background: rgba(114, 40, 128, 0.15);
+  }
+  
+  .monthNavigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    background: rgba(114, 40, 128, 0.05);
+    padding: 1.5rem;
+    border-radius: 24px;
+    border: 1px solid rgba(114, 40, 128, 0.1);
+  }
+  
+  .monthNavigation h3 {
+    color: #2d1b37;
+    font-size: 2.2rem;
+    font-weight: 700;
+    min-width: 250px;
+    text-align: center;
+    background: linear-gradient(135deg, #722880 0%, #D73E41 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: all 0.3s ease;
+  }
+  
+  .navButton {
+    background: linear-gradient(135deg, #722880 0%, #D73E41 100%);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.4rem;
+    font-weight: bold;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 25px rgba(114, 40, 128, 0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .navButton::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #D73E41 0%, #E86C18 100%);
+    transition: left 0.3s ease;
+    z-index: 0;
+  }
+  
+  .navButton:hover {
+    transform: scale(1.15);
+    box-shadow: 0 12px 35px rgba(114, 40, 128, 0.4);
+  }
+  
+  .navButton:hover::before {
+    left: 0;
+  }
+  
+  .navButton span {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .calendarGrid {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 
+      0 15px 40px rgba(114, 40, 128, 0.1),
+      0 0 0 1px rgba(255, 255, 255, 0.2);
+    margin-bottom: 3rem;
+    border: 1px solid rgba(114, 40, 128, 0.05);
+  }
+  
+  .weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background: linear-gradient(135deg, #722880 0%, #D73E41 100%);
+  }
+  
+  .weekday {
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  
+  .weekday::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.8);
+    transition: width 0.3s ease;
+  }
+  
+  .weekday:hover::after {
+    width: 80%;
+  }
+  
+  .daysGrid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background: rgba(114, 40, 128, 0.05);
+  }
+  
+  .calendarDay {
+    background: white;
+    padding: 1.2rem;
+    min-height: 100px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-direction: column;
+    position: relative;
+    font-weight: 600;
+    border: 2px solid transparent;
+    font-size: 1.1rem;
+    color: #2d1b37;
+  }
+  
+  .calendarDay:hover {
+    background: rgba(114, 40, 128, 0.05);
+    transform: scale(1.02);
+    border-color: rgba(114, 40, 128, 0.2);
+    box-shadow: 0 8px 25px rgba(114, 40, 128, 0.1);
+  }
+  
+  .emptyDay {
+    background: rgba(248, 249, 250, 0.5);
+    padding: 1.2rem;
+    min-height: 100px;
+    color: rgba(45, 27, 55, 0.3);
+  }
+  
+  .today {
+    background: linear-gradient(135deg, rgba(114, 40, 128, 0.1) 0%, rgba(215, 62, 65, 0.05) 100%) !important;
+    border: 3px solid #722880 !important;
+    font-weight: 800;
+    color: #722880;
+    box-shadow: 
+      0 8px 25px rgba(114, 40, 128, 0.2),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    animation: todayPulse 3s ease-in-out infinite;
+  }
+  
+  @keyframes todayPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+  }
+  
+  .hasEvent {
+    background: linear-gradient(135deg, rgba(240, 160, 5, 0.1) 0%, rgba(222, 160, 1, 0.05) 100%);
+    border-left: 6px solid #F0A005;
+    position: relative;
+  }
+  
+  .hasEvent::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 12px;
+    height: 12px;
+    background: linear-gradient(135deg, #F0A005 0%, #DEA001 100%);
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(240, 160, 5, 0.3);
+    animation: eventPulse 2s ease-in-out infinite;
+  }
+  
+  @keyframes eventPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+  }
+  
+  .hasEvent:hover {
+    background: linear-gradient(135deg, rgba(240, 160, 5, 0.15) 0%, rgba(222, 160, 1, 0.1) 100%);
+    border-left-width: 8px;
+  }
+  
+  .eventDot {
+    width: 10px;
+    height: 10px;
+    background: linear-gradient(135deg, #E86C18 0%, #F0A005 100%);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    box-shadow: 0 2px 8px rgba(232, 108, 24, 0.3);
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3px); }
+  }
+  
+  .specialDatesSection {
+    margin-top: 4rem;
+  }
+  
+  .specialDatesSection h3 {
+    color: #2d1b37;
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 700;
+    position: relative;
+    background: linear-gradient(135deg, #722880 0%, #E86C18 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .specialDatesSection h3::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #722880 0%, #E86C18 100%);
+    border-radius: 2px;
+  }
+  
+  .starIcon {
+    width: 32px;
+    height: 32px;
+    color: #F0A005;
+    background: rgba(240, 160, 5, 0.1);
+    padding: 6px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(240, 160, 5, 0.2);
+  }
+  
+  .specialDatesList {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .specialDateItem {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 2rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(114, 40, 128, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .specialDateItem::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(114, 40, 128, 0.03) 0%, rgba(240, 160, 5, 0.03) 100%);
+    transition: left 0.4s ease;
+    z-index: 0;
+  }
+  
+  .specialDateItem:hover {
+    transform: translateX(12px) translateY(-5px);
+    box-shadow: 0 15px 40px rgba(114, 40, 128, 0.15);
+    border-color: rgba(114, 40, 128, 0.2);
+  }
+  
+  .specialDateItem:hover::before {
+    left: 0;
+  }
+  
+  .specialDateItem > * {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .specialDateItem.festival {
+    border-left: 6px solid #722880;
+  }
+  
+  .specialDateItem.festival::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(135deg, #722880 0%, #D73E41 100%);
+  }
+  
+  .specialDateItem.reminder {
+    border-left: 6px solid #F0A005;
+  }
+  
+  .specialDateItem.reminder::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(135deg, #F0A005 0%, #DEA001 100%);
+  }
+  
+  .specialDate {
+    background: linear-gradient(135deg, #722880 0%, #D73E41 100%);
+    color: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    text-align: center;
+    min-width: 80px;
+    flex-shrink: 0;
+    box-shadow: 0 8px 25px rgba(114, 40, 128, 0.3);
+    transition: all 0.3s ease;
+  }
+  
+  .specialDateItem.reminder .specialDate {
+    background: linear-gradient(135deg, #F0A005 0%, #DEA001 100%);
+    box-shadow: 0 8px 25px rgba(240, 160, 5, 0.3);
+  }
+  
+  .specialDateItem:hover .specialDate {
+    transform: scale(1.05);
+    box-shadow: 0 12px 35px rgba(114, 40, 128, 0.4);
+  }
+  
+  .specialDateItem.reminder:hover .specialDate {
+    box-shadow: 0 12px 35px rgba(240, 160, 5, 0.4);
+  }
+  
+  .dateNumber {
+    font-size: 2rem;
+    font-weight: 800;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  }
+  
+  .dateMonth {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.9;
+    margin-top: 0.5rem;
+  }
+  
+  .specialDateInfo {
+    flex: 1;
+  }
+  
+  .specialDateInfo h4 {
+    color: #2d1b37;
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #722880 0%, #D73E41 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .country {
+    color: #722880;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+    background: rgba(114, 40, 128, 0.05);
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    display: inline-block;
+    border-left: 3px solid #722880;
+  }
+  
+  .description {
+    color: #4a4a4a;
+    font-style: italic;
+    line-height: 1.6;
+    font-size: 1rem;
+  }
+  
+  .customBadge {
+    background: linear-gradient(135deg, #F0A005 0%, #DEA001 100%);
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(240, 160, 5, 0.3);
+    margin-top: 1rem;
+    display: inline-block;
+  }
+  
+  /* Modal Styles */
+  .modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  .modal {
+    background: white;
+    border-radius: 32px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 25px 60px rgba(114, 40, 128, 0.3);
+    overflow: hidden;
+    position: relative;
+    animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  @keyframes slideUp {
+    from { 
+      opacity: 0;
+      transform: translateY(50px) scale(0.9);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  
+  .modal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #722880 0%, #D73E41 25%, #E86C18 50%, #F0A005 75%, #DEA001 100%);
+  }
+  
+  .modalHeader {
+    background: linear-gradient(135deg, #722880 0%, #D73E41 100%);
+    color: white;
+    padding: 2rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .modalHeader h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  }
+  
+  .closeButton {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 0.8rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+  }
+  
+  .closeButton:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+  }
+  
+  .modalContent {
+    padding: 2.5rem;
+  }
+  
+  .reminderInput {
+    width: 100%;
+    min-height: 120px;
+    padding: 1.5rem;
+    border: 2px solid rgba(114, 40, 128, 0.1);
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 1.1rem;
+    resize: vertical;
+    margin-bottom: 2rem;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+  }
+  
+  .reminderInput:focus {
+    outline: none;
+    border-color: #722880;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(114, 40, 128, 0.1);
+    transform: translateY(-2px);
+  }
+  
+  .reminderInput::placeholder {
+    color: rgba(114, 40, 128, 0.5);
+  }
+  
+  .modalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+  }
+  
+  .addButton {
+    background: linear-gradient(135deg, #722880 0%, #D73E41 100%);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 25px rgba(114, 40, 128, 0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .addButton::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #D73E41 0%, #E86C18 100%);
+    transition: left 0.3s ease;
+    z-index: 0;
+  }
+  
+  .addButton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(114, 40, 128, 0.4);
+  }
+  
+  .addButton:hover::before {
+    left: 0;
+  }
+  
+  .addButton span {
+    position: relative;
+    z-index: 1;
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .calendarContainer {
+      padding: 2rem;
+    }
+  
+    .calendarContainer h2 {
+      font-size: 2.5rem;
+      flex-direction: column;
+      gap: 1rem;
+    }
+  
+    .monthNavigation {
+      gap: 2rem;
+      flex-direction: column;
+      text-align: center;
+    }
+  
+    .monthNavigation h3 {
+      font-size: 1.8rem;
+      min-width: auto;
+      order: 1;
+    }
+  
+    .navControls {
+      display: flex;
+      gap: 2rem;
+      order: 2;
+    }
+  
+    .calendarDay {
+      min-height: 80px;
+      padding: 1rem;
+      font-size: 1rem;
+    }
+  
+    .weekday {
+      padding: 1rem;
+      font-size: 1rem;
+    }
+  
+    .specialDateItem {
+      flex-direction: column;
+      text-align: center;
+      gap: 1.5rem;
+      padding: 1.5rem;
+    }
+  
+    .specialDate {
+      min-width: auto;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1rem;
+    }
+  
+    .dateNumber {
+      font-size: 1.5rem;
+    }
+  
+    .modal {
+      width: 95%;
+      margin: 1rem;
+    }
+  
+    .modalContent {
+      padding: 2rem;
+    }
+  
+    .modalHeader {
+      padding: 1.5rem 2rem;
+    }
+  
+    .specialDatesSection h3 {
+      font-size: 1.8rem;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .calendarContainer {
+      padding: 1rem;
+    }
+  
+    .calendarContainer h2 {
+      font-size: 2rem;
+    }
+  
+    .monthNavigation {
+      padding: 1rem;
+    }
+  
+    .monthNavigation h3 {
+      font-size: 1.5rem;
+    }
+  
+    .navButton {
+      width: 40px;
+      height: 40px;
+      font-size: 1.2rem;
+    }
+  
+    .calendarDay {
+      min-height: 60px;
+      padding: 0.5rem;
+      font-size: 0.9rem;
+    }
+  
+    .weekday {
+      padding: 0.8rem;
+      font-size: 0.9rem;
+    }
+  
+    .specialDateItem {
+      padding: 1rem;
+    }
+  
+    .specialDateInfo h4 {
+      font-size: 1.2rem;
+    }
+  
+    .country {
+      font-size: 1rem;
+    }
+  
+    .modal {
+      width: 98%;
+      margin: 0.5rem;
+    }
+  
+    .modalContent {
+      padding: 1.5rem;
+    }
+  
+    .modalHeader {
+      padding: 1rem 1.5rem;
+    }
+  
+    .modalHeader h3 {
+      font-size: 1.3rem;
+    }
+  
+    .addButton {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+  
+  /* Animation for calendar appearance */
+  @keyframes slideInFromTop {
+    from {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideInFromLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  .calendarGrid {
+    animation: slideInFromTop 0.6s ease-out;
+  }
+  
+  .specialDateItem {
+    animation: slideInFromLeft 0.6s ease-out;
+    animation-delay: calc(var(--index, 0) * 0.1s);
+    animation-fill-mode: backwards;
+  }
+  
+  /* Enhanced hover effects */
+  .calendarDay:hover .eventDot {
+    transform: scale(1.3);
+    box-shadow: 0 4px 15px rgba(232, 108, 24, 0.5);
+  }
+  
+  .monthNavigation:hover h3 {
+    transform: scale(1.05);
+  }
+  
+  /* Loading animation */
+  .calendarLoading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem;
+  }
+  
+  .loadingSpinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(114, 40, 128, 0.1);
+    border-left: 4px solid #722880;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  /* Focus states for accessibility */
+  .calendarDay:focus,
+  .navButton:focus,
+  .addButton:focus,
+  .closeButton:focus {
+    outline: 3px solid rgba(114, 40, 128, 0.3);
+    outline-offset: 2px;
+  }
+  
+  .reminderInput:focus {
+    outline: none;
+  }
